@@ -1,7 +1,8 @@
 import type { Language } from './data';
 
-// Certificados de Platzi: los mismos que publica devmaiter.github.io. Cada uno enlaza a su
-// página pública de verificación. Los nombres van como los emite Platzi (en español).
+// Certificados de Platzi (los mismos que publica devmaiter.github.io), de Google (Coursera) y de
+// Bitdefender. Cada uno enlaza a su página pública de verificación. Los nombres van como los
+// emite cada plataforma.
 export interface Certificado {
     nombre: string;
     fecha: string; // ISO, fecha del diploma
@@ -31,10 +32,19 @@ export const cursosDestacados: Certificado[] = [
     { nombre: 'Curso de Construcción de Oraciones en Inglés', fecha: '2026-01-17', url: curso('8024') },
 ];
 
+// Google: fecha y nombre de la página pública de Coursera (8 cursos, del 6-feb al 26-may-2025).
+// Bitdefender: fecha de emisión de su página pública en verified.cv; vencen a los 2 años.
+export const ciberseguridad: Certificado[] = [
+    { nombre: 'GravityZone Cloud MSP Security Technical Specialist (Bitdefender)', fecha: '2026-01-03', url: 'https://bitdefender.verified.cv/en/verify/36535686396756' },
+    { nombre: 'GravityZone Business Sales (Bitdefender)', fecha: '2025-11-20', url: 'https://bitdefender.verified.cv/en/verify/06946594706855' },
+    { nombre: 'Ciberseguridad de Google (Google, Coursera)', fecha: '2025-05-26', url: 'https://www.coursera.org/account/accomplishments/professional-cert/ZHO0BF7BZIIH' },
+];
+
 export const textosCertificados: Record<Language, {
     titulo: string;
     resumen: string;
     rutas: string;
+    ciber: string;
     cursos: string;
     verTodos: string;
     enCurso: string;
@@ -43,8 +53,9 @@ export const textosCertificados: Record<Language, {
 }> = {
     es: {
         titulo: 'Certificaciones',
-        resumen: '6 rutas y 62 cursos aprobados en Platzi entre 2021 y 2026. Cada diploma tiene su página pública de verificación.',
+        resumen: '6 rutas y 62 cursos aprobados en Platzi entre 2021 y 2026. El certificado de Ciberseguridad de Google (8 cursos) y 2 de Bitdefender GravityZone. Cada diploma tiene su página pública de verificación.',
         rutas: 'Rutas completas',
+        ciber: 'Ciberseguridad: Google y Bitdefender',
         cursos: 'Cursos destacados',
         verTodos: 'Ver los 62 certificados en Platzi →',
         enCurso: 'En curso: ruta Programación y Desarrollo de Software (27 %).',
@@ -53,8 +64,9 @@ export const textosCertificados: Record<Language, {
     },
     en: {
         titulo: 'Certifications',
-        resumen: '6 learning paths and 62 courses completed on Platzi between 2021 and 2026. Every diploma has a public verification page. Course names are in Spanish, as Platzi issues them.',
+        resumen: '6 learning paths and 62 courses completed on Platzi between 2021 and 2026. The Google Cybersecurity certificate (8 courses) and 2 Bitdefender GravityZone credentials. Every diploma has a public verification page. Course names are in Spanish, as Platzi issues them.',
         rutas: 'Completed learning paths',
+        ciber: 'Cybersecurity: Google and Bitdefender',
         cursos: 'Featured courses',
         verTodos: 'See all 62 certificates on Platzi →',
         enCurso: 'In progress: Software Programming and Development path (27%).',

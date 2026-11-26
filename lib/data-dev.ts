@@ -110,6 +110,14 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                     description: "Building and maintaining Konrradf's software products end-to-end on a proprietary architecture, no heavy frameworks, full control over every layer. 6,354 commits and 369 merged Merge Requests since 2023, with a self-publishing CI pipeline.",
                     tags: ["Full-Stack", "TypeScript", "CI/CD", "GitLab"],
                     tagColor: "#d946ef"
+                },
+                {
+                    company: "Integral IT",
+                    role: "Support Engineer",
+                    period: "Aug 2025 - Present",
+                    description: "Handled cases for business clients: deploying Bitdefender enterprise antivirus, keeping the platform up to date, and solving questions and problems.",
+                    tags: ["Bitdefender", "Support", "Deployments"],
+                    tagColor: "#f59e0b"
                 }
             ]
         },
@@ -250,6 +258,14 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                     description: "Construyo y mantengo de punta a punta los productos de software de Konrradf, sobre una arquitectura propia sin frameworks pesados, con control total en cada capa. 6 354 commits y 369 Merge Requests fusionados desde 2023, con CI que publica solo.",
                     tags: ["Full-Stack", "TypeScript", "CI/CD", "GitLab"],
                     tagColor: "#d946ef"
+                },
+                {
+                    company: "Integral IT",
+                    role: "Ingeniero de soporte",
+                    period: "Ago 2025 - Presente",
+                    description: "Atención de casos de empresas clientes: despliegue del antivirus empresarial Bitdefender, actualización de la plataforma y solución de dudas y problemas.",
+                    tags: ["Bitdefender", "Soporte", "Despliegues"],
+                    tagColor: "#f59e0b"
                 }
             ]
         },

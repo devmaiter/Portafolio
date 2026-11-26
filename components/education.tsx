@@ -5,7 +5,7 @@ import { motion } from "framer-motion"
 import { GraduationCap, Award, BookOpen, ExternalLink } from "lucide-react"
 import { useProfile, useLanguage } from '@/app/providers'
 import { portfolioData } from '@/lib/data'
-import { rutas, cursosDestacados, textosCertificados, fechaCorta, type Certificado } from '@/lib/data-certs'
+import { rutas, ciberseguridad, cursosDestacados, textosCertificados, fechaCorta, type Certificado } from '@/lib/data-certs'
 
 function useInView(threshold = 0.12) {
   const ref = useRef<HTMLElement>(null)
@@ -78,6 +78,7 @@ function Certificaciones({ inView }: { inView: boolean }) {
       <p className="text-sm text-muted-foreground mb-8 max-w-2xl">{t.resumen}</p>
       <div className="grid gap-8">
         <ListaCertificados titulo={t.rutas} items={rutas} />
+        <ListaCertificados titulo={t.ciber} items={ciberseguridad} />
         <ListaCertificados titulo={t.cursos} items={cursosDestacados} />
       </div>
       <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 text-sm">
