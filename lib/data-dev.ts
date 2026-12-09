@@ -81,9 +81,9 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                 },
                 {
                     title: "Per-diems and shifts — internal tool",
-                    context: "Circuito · events staff · 2026",
+                    context: "Events company · staff · 2026",
                     metric: { value: "2 → 1", label: "two spreadsheets crossed by hand, now one screen per person" },
-                    description: "Built for the staffing coordinator at Circuito, who used to cross-check the clock-in/out spreadsheet against the meals log by hand every pay period. Now he uploads both files and sees, per person, the day-by-day schedule, which meals were given and what was paid. It matches names written differently and flags incomplete punches, shifts over 20 hours and records with no event. Underneath: a 7-rule per-diem engine with Colombian holidays, FastAPI + PostgreSQL with JWT, and tests on every layer.",
+                    description: "Built for the staffing coordinator at an events company, who used to cross-check the clock-in/out spreadsheet against the meals log by hand every pay period. Now he uploads both files and sees, per person, the day-by-day schedule, which meals were given and what was paid. It matches names written differently and flags incomplete punches, shifts over 20 hours and records with no event. Underneath: a 7-rule per-diem engine with Colombian holidays, FastAPI + PostgreSQL with JWT, and tests on every layer.",
                     tags: ["Python", "Streamlit", "pandas", "FastAPI", "PostgreSQL", "pytest"],
                     image: { src: "/proyectos/viaticos-detalle-persona.jpg", alt: "Per-diem dashboard: one person's schedule, day by day (sample data)" },
                     featured: true
@@ -229,9 +229,9 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                 },
                 {
                     title: "Viáticos y turnos — herramienta interna",
-                    context: "Circuito · personal de eventos · 2026",
+                    context: "Empresa de eventos · personal · 2026",
                     metric: { value: "2 → 1", label: "dos Excel cruzados a mano, ahora una pantalla por persona" },
-                    description: "La hice para el coordinador de personal de Circuito, que en cada periodo cruzaba a mano el Excel de entradas y salidas con la bitácora de comidas. Ahora sube los dos archivos y ve, por persona, su horario día por día, qué comidas se le dieron y lo que se pagó. Empareja nombres escritos distinto y señala marcaciones incompletas, jornadas de más de 20 horas y registros sin evento. Por debajo: motor de las 7 reglas de viáticos con festivos de Colombia, FastAPI + PostgreSQL con JWT y pruebas en cada capa.",
+                    description: "La hice para el coordinador de personal de una empresa de eventos, que en cada periodo cruzaba a mano el Excel de entradas y salidas con la bitácora de comidas. Ahora sube los dos archivos y ve, por persona, su horario día por día, qué comidas se le dieron y lo que se pagó. Empareja nombres escritos distinto y señala marcaciones incompletas, jornadas de más de 20 horas y registros sin evento. Por debajo: motor de las 7 reglas de viáticos con festivos de Colombia, FastAPI + PostgreSQL con JWT y pruebas en cada capa.",
                     tags: ["Python", "Streamlit", "pandas", "FastAPI", "PostgreSQL", "pytest"],
                     image: { src: "/proyectos/viaticos-detalle-persona.jpg", alt: "Dashboard de viáticos: horario de una persona día por día (datos de ejemplo)" },
                     featured: true
