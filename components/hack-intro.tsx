@@ -116,13 +116,29 @@ export function HackIntro({ onComplete }: { onComplete: () => void }) {
 
     const color = (t: string) => ({ command: '#e2e8f0', success: '#00ff88', error: '#ff4455', warning: '#fbbf24', progress: '#38bdf8', output: '#94a3b8' }[t] ?? '#94a3b8')
     const isGranted = phase !== 'typing'
-    const skip = () => { cancelled.current = true; onComplete() }
+    const skip = useCallback(() => {
+        if (cancelled.current) return
+        cancelled.current = true
+        onComplete()
+    }, [onComplete])
+
+    // Quien pidió "reducir movimiento" en su sistema no ve la intro.
+    // Escape, Enter o la barra espaciadora la saltan, igual que un clic.
+    useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { skip(); return }
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip() }
+        }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+    }, [skip])
 
     return (
         <motion.div
             className="fixed inset-0 z-[999] flex items-center justify-center overflow-hidden bg-black"
             animate={phase === 'glitch' ? { opacity: [1, 0.4, 1, 0.1, 0.6, 0], x: [0, -5, 5, -3, 3, 0] } : {}}
             transition={{ duration: 0.55, ease: 'easeInOut' }}
+            id="intro"
             aria-modal="true"
         >
             <MatrixCanvas />
@@ -202,7 +218,7 @@ export function HackIntro({ onComplete }: { onComplete: () => void }) {
 
                 <p className="text-center text-xs font-mono mt-2 cursor-pointer select-none transition-colors hover:text-slate-400"
                     style={{ color: '#2d3748' }} onClick={skip}>
-                    [ click anywhere to skip ]
+                    [ click, Enter o Esc para saltar ]
                 </p>
             </motion.div>
 
