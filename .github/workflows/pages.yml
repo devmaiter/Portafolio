@@ -24,6 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npx next build
         env:
           NEXT_PUBLIC_BASE_PATH: /Portafolio
