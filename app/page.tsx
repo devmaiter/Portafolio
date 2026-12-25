@@ -26,6 +26,11 @@ export default function Home() {
 
   return (
     <>
+      {/* Sin JavaScript no hay intro: se ve el portafolio de una vez */}
+      <noscript>
+        <style>{'#intro{display:none!important}#contenido{opacity:1!important;filter:none!important}'}</style>
+      </noscript>
+
       {/* ── Hack Intro Overlay ── */}
       <AnimatePresence>
         {showIntro && (
@@ -33,27 +38,28 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {/* ── Portfolio — fades in after intro ── */}
-      <AnimatePresence>
-        {introComplete && (
-          <motion.main
-            className="min-h-screen bg-background"
-            initial={{ opacity: 0, filter: 'brightness(0)' }}
-            animate={{ opacity: 1, filter: 'brightness(1)' }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Navbar />
-            <Hero />
-            <Projects />
-            <OpenSource />
-            <Skills />
-            <Experience />
-            <Education />
-            <Contact />
-            <Footer />
-          </motion.main>
-        )}
-      </AnimatePresence>
+      {/* ── Portfolio ──
+          Siempre está en el HTML exportado: buscadores y vistas previas lo leen.
+          Al terminar la intro se monta de nuevo (key) para que sus animaciones
+          arranquen en ese momento, como antes. */}
+      <motion.main
+        key={introComplete ? "visible" : "detras-de-la-intro"}
+        id="contenido"
+        className="min-h-screen bg-background"
+        initial={{ opacity: 0, filter: 'brightness(0)' }}
+        animate={introComplete ? { opacity: 1, filter: 'brightness(1)' } : undefined}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <Navbar />
+        <Hero />
+        <Projects />
+        <OpenSource />
+        <Skills />
+        <Experience />
+        <Education />
+        <Contact />
+        <Footer />
+      </motion.main>
     </>
   )
 }
