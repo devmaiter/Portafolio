@@ -49,7 +49,7 @@ export const secData: Record<'en' | 'es', ProfileData> = {
                 {
                     company: "Integral IT",
                     role: "Support Engineer",
-                    period: "Aug 2025 - Present",
+                    period: "Aug 2025 - Aug 2026",
                     description: "Handled cases for business clients: deploying Bitdefender, one of the most complete enterprise antivirus solutions, keeping the platform up to date, and solving questions and problems. Integral IT works with Bitdefender to offer security services to, among others, hospitals and clinics.",
                     tags: ["Bitdefender", "Endpoint security", "Deployments", "Support"],
                     tagColor: "#f59e0b"
@@ -134,7 +134,7 @@ export const secData: Record<'en' | 'es', ProfileData> = {
                 {
                     company: "Integral IT",
                     role: "Ingeniero de soporte",
-                    period: "Ago 2025 - Presente",
+                    period: "Ago 2025 - Ago 2026",
                     description: "Atención de casos de empresas clientes: despliegue de Bitdefender, una de las soluciones antivirus empresariales más completas, actualización de la plataforma y solución de dudas y problemas. Integral IT trabaja con Bitdefender para ofrecer servicios de seguridad, entre otros, a hospitales y clínicas.",
                     tags: ["Bitdefender", "Seguridad de equipos", "Despliegues", "Soporte"],
                     tagColor: "#f59e0b"
