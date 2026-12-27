@@ -47,7 +47,7 @@ export const devData: Record<'en' | 'es', ProfileData> = {
         },
         projects: {
             title: "Projects",
-            description: "Software that is in use: at festivals, at my job, at an events company and on other people's computers.",
+            description: "Software that is in use: at festivals, in a development team, at an events company and on other people's computers.",
             items: [
                 {
                     title: "BackFlow — festival backline",
@@ -56,6 +56,9 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                     description: "At a festival, each band's gear is scattered across emails, PDFs, production sheets and chats. BackFlow reads each band's technical rider (PDF, Excel, text or photo), sorts it by section, flags what seems to be missing — a drum kit with no throne, a bass with no stand — and tracks every piece by band, date and event from a phone, with warehouse and stage photos as evidence. Documents are read on the phone itself, without sending them to any server. Used at 2 festivals with about 15 bands.",
                     tags: ["TypeScript", "Elm", "In-browser OCR", "IndexedDB", "Vitest"],
                     image: { src: "/proyectos/backflow-alerta.png", alt: "BackFlow: a band's drum section warning about the pieces the rider did not ask for" },
+                    link: "https://devmaiter.github.io/backflow-demo/",
+                    linkLabel: "Try it with a sample festival",
+                    letter: "/cartas/backflow.pdf",
                     featured: true
                 },
                 {
@@ -73,7 +76,8 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                     metric: { value: "3 → 1", label: "operators: one person runs video, lights and audio from a tablet" },
                     description: "Software that connects the classic programs of a show — Resolume for video, Onyx for lights and Reaper for audio — so they work as one: lights follow the video and the music, and a single person runs everything from a tablet. Built for events, venues and companies that don't have an operator for every console. Bought by Multiaudio, an events company, after running in live shows.",
                     tags: ["TypeScript", "Node.js", "OSC", "Art-Net", "WebSockets"],
-                    image: { src: "/proyectos/loop-bar.jpg", alt: "Loop running the lights in the bar" },
+                    image: { src: "/proyectos/loop-bar.jpg", alt: "Loop running the lights in the bar", position: "object-[50%_42%]" },
+                    letter: "/cartas/loop.pdf",
                     link: "caso-loop/",
                     linkLabel: "Case study",
                     github: "https://github.com/devmaiter/loop-av-middleware",
@@ -83,17 +87,20 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                     title: "Per-diems and shifts — internal tool",
                     context: "Events company · staff · 2026",
                     metric: { value: "2 → 1", label: "two spreadsheets crossed by hand, now one screen per person" },
-                    description: "Built for the staffing coordinator at an events company, who used to cross-check the clock-in/out spreadsheet against the meals log by hand every pay period. Now he uploads both files and sees, per person, the day-by-day schedule, which meals were given and what was paid. It matches names written differently and flags incomplete punches, shifts over 20 hours and records with no event. Underneath: a 7-rule per-diem engine with Colombian holidays, FastAPI + PostgreSQL with JWT, and tests on every layer.",
+                    description: "Built for the staffing coordinator at an events company, who used to cross-check the clock-in/out spreadsheet against the meals log by hand every pay period. Now he uploads both files and sees, per person, the day-by-day schedule, which meals were given and what was paid. It matches names written differently and flags incomplete punches, shifts over 20 hours and records with no event.",
                     tags: ["Python", "Streamlit", "pandas", "FastAPI", "PostgreSQL", "pytest"],
                     image: { src: "/proyectos/viaticos-detalle-persona.jpg", alt: "Per-diem dashboard: one person's schedule, day by day (sample data)" },
+                    letter: "/cartas/viaticos.pdf",
                     featured: true
                 },
                 {
                     title: "NetQuick — switch networks on Windows",
                     context: "Open source · Windows",
                     metric: { value: "30 s", label: "then it goes back to the previous network on its own if the new one leaves you stranded" },
-                    description: "Tray widget that changes the machine's IP or network in one click, with saved static and DHCP profiles. Before applying it checks the IP is free (ping plus an ARP probe). Scanner compatible with Dante audio networks. Tests, CI, and releases that publish the .exe with its SHA-256.",
+                    description: "A technician spends the day jumping between the console network, the audio network and the internet, and one mistyped number leaves the computer offline. NetQuick saves each network by name and switches between them from a small window. Before switching it checks that no other device is using that address, and it finds the audio equipment on the network. Free and open source.",
                     tags: ["Python", "Tkinter", "Windows", "pytest", "GitHub Actions"],
+                    image: { src: "/proyectos/netquick.png", alt: "NetQuick: the small window that switches networks (simulated network)" },
+                    letter: "/cartas/netquick.pdf",
                     github: "https://github.com/devmaiter/NetQuick",
                     featured: true
                 }
@@ -195,7 +202,7 @@ export const devData: Record<'en' | 'es', ProfileData> = {
         },
         projects: {
             title: "Proyectos",
-            description: "Software que está en uso: en festivales, en mi trabajo, en una empresa de eventos y en computadores de otras personas.",
+            description: "Software que está en uso: en festivales, en un equipo de desarrollo, en una empresa de eventos y en computadores de otras personas.",
             items: [
                 {
                     title: "BackFlow — backline de festivales",
@@ -204,6 +211,9 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                     description: "En un festival, el equipo de cada banda vive regado entre correos, PDF, hojas de producción y chats. BackFlow lee el rider técnico de cada banda (PDF, Excel, texto o foto), lo ordena por sección, avisa lo que parece faltar —una batería sin silla, un bajo sin base— y deja controlar cada pieza por banda, fecha y evento desde el celular, con fotos de bodega y de tarima como evidencia. Los documentos se leen en el mismo teléfono, sin enviarlos a ningún servidor. Se usó en 2 festivales, con unas 15 bandas.",
                     tags: ["TypeScript", "Elm", "OCR en el navegador", "IndexedDB", "Vitest"],
                     image: { src: "/proyectos/backflow-alerta.png", alt: "BackFlow: la sección de batería de una banda avisa las piezas que el rider no pidió" },
+                    link: "https://devmaiter.github.io/backflow-demo/",
+                    linkLabel: "Pruébala con un festival de ejemplo",
+                    letter: "/cartas/backflow.pdf",
                     featured: true
                 },
                 {
@@ -221,7 +231,8 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                     metric: { value: "3 → 1", label: "operadores: una persona maneja video, luces y audio desde una tablet" },
                     description: "Software que conecta los programas clásicos de un show —Resolume para video, Onyx para luces y Reaper para audio— para que trabajen como uno solo: las luces siguen al video y a la música, y una sola persona maneja todo desde una tablet. Pensado para eventos, lugares y empresas que no tienen un operador para cada consola. Lo compró Multiaudio, empresa de eventos, después de funcionar en shows en vivo.",
                     tags: ["TypeScript", "Node.js", "OSC", "Art-Net", "WebSockets"],
-                    image: { src: "/proyectos/loop-bar.jpg", alt: "Loop manejando las luces en el bar" },
+                    image: { src: "/proyectos/loop-bar.jpg", alt: "Loop manejando las luces en el bar", position: "object-[50%_42%]" },
+                    letter: "/cartas/loop.pdf",
                     link: "caso-loop/",
                     linkLabel: "Caso de estudio",
                     github: "https://github.com/devmaiter/loop-av-middleware",
@@ -231,17 +242,20 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                     title: "Viáticos y turnos — herramienta interna",
                     context: "Empresa de eventos · personal · 2026",
                     metric: { value: "2 → 1", label: "dos Excel cruzados a mano, ahora una pantalla por persona" },
-                    description: "La hice para el coordinador de personal de una empresa de eventos, que en cada periodo cruzaba a mano el Excel de entradas y salidas con la bitácora de comidas. Ahora sube los dos archivos y ve, por persona, su horario día por día, qué comidas se le dieron y lo que se pagó. Empareja nombres escritos distinto y señala marcaciones incompletas, jornadas de más de 20 horas y registros sin evento. Por debajo: motor de las 7 reglas de viáticos con festivos de Colombia, FastAPI + PostgreSQL con JWT y pruebas en cada capa.",
+                    description: "La hice para el coordinador de personal de una empresa de eventos, que en cada periodo cruzaba a mano el Excel de entradas y salidas con la bitácora de comidas. Ahora sube los dos archivos y ve, por persona, su horario día por día, qué comidas se le dieron y lo que se pagó. Empareja nombres escritos distinto y señala marcaciones incompletas, jornadas de más de 20 horas y registros sin evento.",
                     tags: ["Python", "Streamlit", "pandas", "FastAPI", "PostgreSQL", "pytest"],
                     image: { src: "/proyectos/viaticos-detalle-persona.jpg", alt: "Dashboard de viáticos: horario de una persona día por día (datos de ejemplo)" },
+                    letter: "/cartas/viaticos.pdf",
                     featured: true
                 },
                 {
                     title: "NetQuick — cambiar de red en Windows",
                     context: "Código abierto · Windows",
                     metric: { value: "30 s", label: "y vuelve sola a la red anterior si la nueva te deja sin salida" },
-                    description: "Widget de la bandeja del sistema que cambia la IP o la red del equipo con un clic, con perfiles guardados de IP fija y DHCP. Antes de aplicar revisa que la IP esté libre (ping y sonda ARP). Escáner compatible con redes de audio Dante. Pruebas, CI y versiones que publican el .exe con su SHA-256.",
+                    description: "Un técnico pasa el día saltando entre la red de la consola, la del sonido y la de internet, y un número mal escrito lo deja sin conexión. NetQuick guarda cada red con su nombre y cambia de una a otra desde una ventana pequeña. Antes de cambiar revisa que otro equipo no esté usando esa dirección, y encuentra los equipos de audio de la red. Gratis y de código abierto.",
                     tags: ["Python", "Tkinter", "Windows", "pytest", "GitHub Actions"],
+                    image: { src: "/proyectos/netquick.png", alt: "NetQuick: la ventana pequeña que cambia de red (red simulada)" },
+                    letter: "/cartas/netquick.pdf",
                     github: "https://github.com/devmaiter/NetQuick",
                     featured: true
                 }

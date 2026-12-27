@@ -22,7 +22,10 @@ export interface ProjectItem {
     link?: string;
     linkLabel?: string;
     featured?: boolean;
-    image?: { src: string; alt: string };
+    /** `position`: qué parte se ve si la foto se recorta (clase de Tailwind). */
+    image?: { src: string; alt: string; position?: string };
+    /** Carta de una hoja en PDF, sin nada técnico (en español). */
+    letter?: string;
     /** Dónde y cuándo: «Konrradf · 2024–2026». */
     context?: string;
     /** La cifra que resume el proyecto. Si no hay imagen, ocupa el lugar de la imagen. */
