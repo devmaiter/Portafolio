@@ -2,7 +2,7 @@
 
 import { useMemo } from "react"
 import { motion } from "framer-motion"
-import { ArrowUpRight, Github } from "lucide-react"
+import { ArrowUpRight, FileText, Github } from "lucide-react"
 import { useLanguage, useProfile, useSkillFilter } from "@/app/providers"
 import { portfolioData, type Language, type ProjectItem } from "@/lib/data"
 import { MrsChart } from "@/components/mrs-chart"
@@ -18,7 +18,7 @@ function Media({ project, language }: { project: ProjectItem; language: Language
           src={`${BASE}${project.image.src}`}
           alt={project.image.alt}
           loading="lazy"
-          className="block aspect-[16/10] w-full object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className={`block aspect-[16/10] w-full object-cover ${project.image.position ?? "object-left-top"} transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
         />
       </figure>
     )
@@ -84,7 +84,7 @@ function Capitulo({ project, index, language }: { project: ProjectItem; index: n
 
         <p className="mt-5 font-mono text-xs leading-relaxed text-foreground/70">{project.tags.join("  ·  ")}</p>
 
-        {(project.link || project.github) && (
+        {(project.link || project.letter || project.github) && (
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
             {project.link && (
               <a
@@ -94,6 +94,17 @@ function Capitulo({ project, index, language }: { project: ProjectItem; index: n
               >
                 {project.linkLabel ?? (language === "en" ? "View" : "Ver")}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            )}
+            {project.letter && (
+              <a
+                href={`${BASE}${project.letter}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                {language === "en" ? "One-page summary (PDF, Spanish)" : "Resumen en una hoja (PDF)"}
               </a>
             )}
             {project.github && (

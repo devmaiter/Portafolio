@@ -28,6 +28,14 @@ jobs:
       - run: npx next build
         env:
           NEXT_PUBLIC_BASE_PATH: /Portafolio
+      - name: Revisar que el texto siga en el HTML
+        run: |
+          letras=$(node -p 'require("fs").readFileSync("out/index.html","utf8").replace(/<(script|style)[^]*?<\/\1>/g,"").replace(/<[^>]+>/g,"").length')
+          echo "Letras visibles: $letras"
+          if [ "$letras" -lt 5000 ]; then
+            echo "::error::El HTML exportado quedó casi vacío: ¿se volvió a armar todo en el navegador?"
+            exit 1
+          fi
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
