@@ -105,16 +105,16 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                 {
                     company: "Konrradf",
                     role: "Full-Stack Developer",
-                    period: "Nov 2022 - Present",
+                    period: "Nov 2022 - Dec 2026",
                     location: "Colombia (Remote)",
-                    description: "Building and maintaining Konrradf's software products end-to-end on a proprietary architecture, no heavy frameworks, full control over every layer. 6,354 commits and 369 merged Merge Requests since 2023, with a self-publishing CI pipeline.",
+                    description: "Built and maintained Konrradf's software products end-to-end on a proprietary architecture, no heavy frameworks, full control over every layer. 6,354 commits and 369 merged Merge Requests from 2023 on, with a self-publishing CI pipeline.",
                     tags: ["Full-Stack", "TypeScript", "CI/CD", "GitLab"],
                     tagColor: "#d946ef"
                 },
                 {
                     company: "Integral IT",
                     role: "Support Engineer",
-                    period: "Aug 2025 - Present",
+                    period: "Aug 2025 - Aug 2026",
                     description: "Handled cases for business clients: deploying Bitdefender enterprise antivirus, keeping the platform up to date, and solving questions and problems.",
                     tags: ["Bitdefender", "Support", "Deployments"],
                     tagColor: "#f59e0b"
@@ -253,16 +253,16 @@ export const devData: Record<'en' | 'es', ProfileData> = {
                 {
                     company: "Konrradf",
                     role: "Desarrollador Full-Stack",
-                    period: "Nov 2022 - Presente",
+                    period: "Nov 2022 - Dic 2026",
                     location: "Colombia (Remoto)",
-                    description: "Construyo y mantengo de punta a punta los productos de software de Konrradf, sobre una arquitectura propia sin frameworks pesados, con control total en cada capa. 6 354 commits y 369 Merge Requests fusionados desde 2023, con CI que publica solo.",
+                    description: "Construí y mantuve de punta a punta los productos de software de Konrradf, sobre una arquitectura propia sin frameworks pesados, con control total en cada capa. 6 354 commits y 369 Merge Requests fusionados desde 2023, con CI que publica solo.",
                     tags: ["Full-Stack", "TypeScript", "CI/CD", "GitLab"],
                     tagColor: "#d946ef"
                 },
                 {
                     company: "Integral IT",
                     role: "Ingeniero de soporte",
-                    period: "Ago 2025 - Presente",
+                    period: "Ago 2025 - Ago 2026",
                     description: "Atención de casos de empresas clientes: despliegue del antivirus empresarial Bitdefender, actualización de la plataforma y solución de dudas y problemas.",
                     tags: ["Bitdefender", "Soporte", "Despliegues"],
                     tagColor: "#f59e0b"
