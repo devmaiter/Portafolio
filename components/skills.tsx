@@ -84,6 +84,7 @@ const devCategories = (lang: 'en' | 'es') => [
       { name: "Express", icon: <ExpressIcon className="w-5 h-5" />, color: "#e8e0f0" },
       { name: "FastAPI", icon: <BrandIcon icon={siFastapi} className="w-5 h-5" />, color: "#009688" },
       { name: "PostgreSQL", icon: <PostgresIcon className="w-5 h-5" />, color: "#336791" },
+      { name: "Python", icon: <BrandIcon icon={siPython} className="w-5 h-5" />, color: "#3b7ebf" },
     ],
   },
   {
@@ -174,8 +175,8 @@ const STATS = {
   ],
   sec: [
     { label: { en: 'Failure modes analyzed', es: 'Modos de falla analizados' }, value: 6, suffix: '' },
-    { label: { en: 'NetQuick tests', es: 'Tests en NetQuick' }, value: 135, suffix: '' },
-    { label: { en: 'Merged OSS PRs', es: 'PRs OSS mergeados' }, value: 4, suffix: '' },
+    { label: { en: 'NetQuick tests', es: 'Tests en NetQuick' }, value: 140, suffix: '+' },
+    { label: { en: 'Merged OSS PRs', es: 'PRs OSS mergeados' }, value: 7, suffix: '' },
   ],
   av: [
     { label: { en: 'grandMA2 macros', es: 'Macros grandMA2' }, value: 233, suffix: '' },
