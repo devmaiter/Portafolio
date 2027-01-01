@@ -9,6 +9,15 @@ import { MrsChart } from "@/components/mrs-chart"
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ""
 
+// La única tecnología de Habilidades que en los proyectos se escribe distinto según el idioma.
+const AGENTES: Record<Language, string> = { es: "Agentes de IA", en: "AI agents" }
+
+// El filtro guarda el nombre del idioma en que se tocó: se pasa al idioma que se está viendo.
+function enIdioma(tecnologia: string, language: Language) {
+  const esAgentes = Object.values(AGENTES).some((n) => n.toLowerCase() === tecnologia.toLowerCase())
+  return esAgentes ? AGENTES[language] : tecnologia
+}
+
 // Cada proyecto es un capítulo: imagen o gráfica grande a un lado, la historia al otro, alternando.
 function Media({ project, language }: { project: ProjectItem; language: Language }) {
   if (project.image) {
@@ -131,13 +140,16 @@ export function Projects() {
   const { skillFilter, setSkillFilter } = useSkillFilter()
 
   const data = portfolioData[language][profile].projects
+  const filtro = enIdioma(skillFilter, language)
 
   // Si en Habilidades tocaron una tecnología, se ven solo los proyectos que la usan.
   const lista = useMemo(() => {
     if (!data) return []
-    if (skillFilter === "All") return data.items
-    return data.items.filter((p) => p.tags.includes(skillFilter))
-  }, [data, skillFilter])
+    if (filtro === "All") return data.items
+    // Sin mirar mayúsculas: la habilidad dice «AI agents» y la etiqueta «AI Agents».
+    const buscada = filtro.toLowerCase()
+    return data.items.filter((p) => p.tags.some((t) => t.toLowerCase() === buscada))
+  }, [data, filtro])
 
   // Los perfiles sin proyectos (seguridad, AV) no muestran la sección.
   if (!data) return null
@@ -162,7 +174,7 @@ export function Projects() {
         {skillFilter !== "All" && (
           <p className="mb-12 flex flex-wrap items-center gap-3 font-mono text-sm text-muted-foreground">
             <span>
-              {language === "en" ? "Projects with" : "Proyectos con"} <span className="text-primary">{skillFilter}</span>
+              {language === "en" ? "Projects with" : "Proyectos con"} <span className="text-primary">{filtro}</span>
               {lista.length === 0 && (language === "en" ? ": none yet." : ": todavía ninguno.")}
             </span>
             <button type="button" onClick={() => setSkillFilter("All")} className="text-foreground underline underline-offset-4">
